@@ -1,0 +1,36 @@
+plates.py
+
+def main():
+    plate = input("Plate: ")
+    if is_valid(plate):
+        print("Valid")
+    else:
+        print("Invalid")
+
+def is_valid(s):
+    # checks length: if the lenght of s is less than 2 or greater than 6 return false
+    if len(s) < 2 or len(s) > 6:
+        return False
+    # checks first 2 inputs: if s is not two alphabetical letters return false
+    if not s[:2].isalpha():
+        return False
+    # no letters can be added after numbers are added
+    number_started = False
+
+    for i in s:
+        if not i.isalnum():
+            return False
+
+        if i.isdigit():
+            if not number_started:
+                if i == "0":
+                    return False
+                number_started = True
+        else:
+            if number_started:
+                return False
+
+    return True
+
+if __name__ == "__main__":
+    main()
